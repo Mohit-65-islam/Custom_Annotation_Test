@@ -1,0 +1,15 @@
+Part E: Reflection Questions
+
+1. What would happen to your framework if you forgot @Retention(RetentionPolicy.RUNTIME)? Why?
+If @Retention(RetentionPolicy.RUNTIME) were omitted, annotations would default to RetentionPolicy.CLASS. In this retention policy, the annotations are preserved in the compiled bytecode (.class files) but are not loaded into memory by the JVM at runtime. As a result, Java reflection methods such as isAnnotationPresent() and getAnnotation() would return false or null, causing the container to skip component registration, fail value injection, miss validations, and fail route dispatching.
+
+2. Map each CampusBoot annotation to its Spring Boot equivalent and name one thing real Spring does that your mini-framework does not.
+The mappings to Spring Boot / Java ecosystem equivalents are:
+- @Component maps to @Component (and stereotype annotations like @Controller, @Service, @Repository).
+- @Value maps to @Value (for property and configuration injection).
+- @Range maps to @Min / @Max or Hibernate Validator's @Range.
+- @Route maps to @RequestMapping (or @GetMapping, @PostMapping).
+One major feature real Spring provides that CampusBoot does not is full dependency injection and lifecycle management, including wiring dependencies between beans (@Autowired), managing different bean scopes (singleton, prototype, request), resolving circular dependencies, and supporting AOP proxies.
+
+3. Why is setAccessible(true) both powerful and risky?
+setAccessible(true) is powerful because it suppresses Java language access control checks, allowing frameworks to dynamically instantiate classes, inject values into private fields, and invoke private methods without requiring public modifiers or boilerplate getters and setters. However, it is risky because it breaks encapsulation and data hiding, potentially compromising object integrity and internal invariants. Additionally, starting with Java 9 modules, deep reflection across package and module boundaries can trigger security warnings or fail entirely under strict JVM access controls.
