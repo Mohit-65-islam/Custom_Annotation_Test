@@ -13,7 +13,8 @@
 
 Below is the verified runtime execution output demonstrating component scanning, value injection, field-level validation, and dynamic route dispatching:
 
-![CampusBoot Execution Output](output.png)
+![CampusBoot Execution Output](<img width="912" height="427" alt="image" src="https://github.com/user-attachments/assets/e2bcb417-3891-4a1a-80ef-18dbd19a5cd3" />
+)
 
 ---
 
